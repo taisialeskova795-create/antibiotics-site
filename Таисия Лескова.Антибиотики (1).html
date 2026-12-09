@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Антибиотики: знай, чтобы не навредить</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --ink:#1d2433;
+    --accent:#2b6cb0; --accent2:#c0563c; --ok:#2f855a; --myth:#b7791f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+  header{background:#1a2538;color:#fff;padding:14px 20px;position:sticky;top:0;z-index:10}
+  header .wrap{max-width:920px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  header h1{font-size:1.05rem;margin:0}
+  nav a{color:#c8d2e3;text-decoration:none;margin-left:16px;font-size:.92rem}
+  nav a:hover{color:#fff}
+  main{max-width:920px;margin:0 auto;padding:28px 18px 60px}
+  section{display:none}
+  section.active{display:block}
+  h2{font-size:1.7rem;margin:0 0 8px}
+  .lead{font-size:1.12rem;color:#4a5568;margin:0 0 22px}
+  .btn{display:inline-block;padding:12px 22px;border-radius:10px;background:var(--accent);color:#fff;
+       text-decoration:none;font-weight:600;border:none;cursor:pointer;font-size:1rem;margin:6px 10px 6px 0}
+  .btn.alt{background:#e2e8f0;color:#2d3748}
+  .btn.green{background:var(--ok)}
+  .btn:hover{opacity:.9}
+  .cards{display:grid;grid-template-columns:1fr;gap:16px}
+  .card{background:var(--card);border-radius:14px;padding:20px;box-shadow:0 1px 4px rgba(29,36,51,.07)}
+  .card h3{margin:0 0 8px;font-size:1.15rem;color:var(--accent)}
+  .stat{background:#ebf4ff;border-left:4px solid var(--accent);padding:14px 16px;border-radius:8px;margin:20px 0}
+  .hero{text-align:center;padding:30px 10px 10px}
+  .hero img{max-width:320px;border-radius:16px;margin:16px 0}
+  .quiz-item{background:var(--card);border-radius:14px;padding:18px 20px;margin:14px 0;box-shadow:0 1px 4px rgba(29,36,51,.07)}
+  .quiz-item .q{font-weight:600;margin-bottom:12px}
+  .quiz-item .ans{display:flex;gap:10px;flex-wrap:wrap}
+  .quiz-item button{padding:9px 16px;border-radius:8px;border:1px solid #cbd5e0;background:#fff;cursor:pointer;font-weight:600}
+  .quiz-item button.correct{background:var(--ok);color:#fff;border-color:var(--ok)}
+  .quiz-item button.wrong{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+  .quiz-item .expl{margin-top:12px;padding:10px 14px;border-radius:8px;background:#f7fafc;border:1px dashed #cbd5e0}
+  .quiz-item .expl.ok{background:#f0fff4;border-color:var(--ok)}
+  .quiz-item .expl.myth{background:#fffaf0;border-color:var(--myth)}
+  .pills{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+  .pill{background:#e2e8f0;border-radius:20px;padding:6px 14px;font-size:.9rem}
+  .result-box{background:var(--card);border-radius:16px;padding:26px;text-align:center;margin:20px 0;box-shadow:0 2px 8px rgba(29,36,51,.1)}
+  .result-box .score{font-size:2.4rem;font-weight:800;color:var(--accent)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr} header .wrap{flex-direction:column;text-align:center}}
+  footer{text-align:center;color:#718096;font-size:.88rem;padding:20px 16px 40px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>Антибиотики: знай, чтобы не навредить</h1>
+    <nav>
+      <a href="#" data-page="home">Главная</a>
+      <a href="#" data-page="guide">Справочник</a>
+      <a href="#" data-page="quiz">Мифы vs. Факты</a>
+      <a href="#" data-page="result">Результат</a>
+      <a href="#" data-page="about">Об авторе</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- Главная -->
+  <section id="page-home" class="active">
+    <div class="hero">
+      <h2>Антибиотики: друг или враг? Узнай и проверь себя</h2>
+      <p class="lead">Короткий справочник и интерактивный тест о том, как правильно лечиться антибиотиками.</p>
+      <a href="#" class="btn" data-page="guide">Начать изучение</a>
+      <a href="#" class="btn alt" data-page="quiz">Сразу пройти тест</a>
+      <div class="stat">
+        По данным ВОЗ, устойчивость к антибиотикам — одна из 10 главных угроз человечеству.
+        Каждый год миллионы людей умирают от инфекций, вызванных устойчивыми бактериями, —
+        и большинство этих случаев связано с неправильным приёмом препаратов.
+      </div>
+      
+  </section>
+
+  <!-- Справочник -->
+  <section id="page-guide">
+    <h2>Справочник</h2>
+    <p class="lead">Пять коротких карточек — база, которую стоит знать до приёма любых антибиотиков.</p>
+    <div class="cards">
+      <div class="card"><h3>Что такое антибиотики?</h3>
+        <p>Антибиотики — это лекарственные препараты, которые убивают бактерии или останавливают их размножение. Открыты в 1928 году (пенициллин) и с тех пор спасли миллионы жизней. Важно: антибиотики действуют только на бактерии. Против вирусов (ОРВИ, грипп, большинство простуд) они бессильны. Принимать их «на всякий случай» или при первых признаках простуды — бесполезно и даже вредно.</p></div>
+      <div class="card"><h3>Когда антибиотики нужны, а когда — нет</h3>
+        <p>Назначают только при подтверждённой или подозреваемой бактериальной инфекции: ангина (стрептококковая), пневмония, инфекции мочевыводящих путей, некоторые кожные инфекции. Не нужны при вирусных заболеваниях: ОРВИ, грипп, большинство болей в горле. Решение принимает только врач — не пациент и не аптека.</p></div>
+      <div class="card"><h3>Три золотых правила приёма</h3>
+        <p>1) Пить строго по часам с равными интервалами (например, каждые 8 или 12 часов).<br>
+        2) Завершать полный курс, даже если стало легче — иначе выживут самые устойчивые бактерии.<br>
+        3) Не запивать молоком, чаем или иными напитками, если врач не разрешил иное — это может снизить эффект препарата.</p></div>
+      <div class="card"><h3>Дисбактериоз: как защитить микрофлору</h3>
+        <p>Антибиотики бьют не только по возбудителю, но и по полезным бактериям кишечника. После курса возможны расстройства пищеварения и снижение иммунитета. Помогут пробиотики (препараты живых бактерий) и сбалансированное питание. Восстановление микрофлоры занимает от нескольких недель до нескольких месяцев.</p></div>
+      <div class="card"><h3>Супербактерии: почему мы теряем оружие</h3>
+        <p>При неправильном приёме выживают самые устойчивые бактерии. Они передаются другим людям — появляются штаммы, на которые привычные препараты больше не действуют. Это антибиотикорезистентность: ВОЗ считает её одной из главных угроз человечеству.</p></div>
+    </div>
+  </section>
+
+  <!-- Мифы vs. Факты -->
+  <section id="page-quiz">
+    <h2>Мифы vs. Факты</h2>
+    <p class="lead">10 утверждений. Нажмите «Правда» или «Миф» — появится пояснение. В конце — «Показать мой результат».</p>
+    <div id="quiz-list"></div>
+    <button class="btn green" id="show-result" style="display:none">Показать мой результат</button>
+  </section>
+
+  <!-- Результаты и памятка -->
+  <section id="page-result">
+    <h2>Твой результат</h2>
+    <div class="result-box">
+      <div class="score"><span id="score-num">0</span> / 10</div>
+      <p id="score-text"></p>
+    </div>
+    <h3>Памятка: 5 правил приёма антибиотиков</h3>
+    <div class="pills">
+      <span class="pill">1. Только по назначению врача</span>
+      <span class="pill">2. Строго по часам</span>
+      <span class="pill">3. Полный курс — до конца</span>
+      <span class="pill">4. Не запивать молоком/чаем</span>
+      <span class="pill">5. Не делить и не «допивать» чужие</span>
+    </div>
+    <p style="color:#4a5568">Памятку удобно сохранить на телефон (сделайте скриншот).</p>
+    <a href="#" class="btn alt" data-page="guide">Вернуться в справочник</a>
+    <p style="margin-top:18px"><button class="btn alt" id="share-link">Скопировать ссылку на сайт</button></p>
+  </section>
+
+  <!-- Об авторе -->
+  <section id="page-about">
+    <h2>Об авторе и проекте</h2>
+    <div class="card">
+      <p>Меня зовут <strong>Лескова Таисия Евгеньевна</strong>, я ученица 10 медицинского класса. Этот сайт — мой индивидуальный проект по теме антибиотиков: короткий справочник и квиз, которые помогают разобраться, когда антибиотики нужны, а когда — нет.</p>
+      <p>Цель проекта — простым языком объяснить правила приёма и показать, почему бесконтрольный приём опасен: от дисбактериоза до супербактерий.</p>
+    </div>
+    <h3>Источники</h3>
+    <ul style="line-height:1.7">
+      <li>ВОЗ — устойчивость к противомикробным препаратам (fact sheets)</li>
+      <li>Клинические рекомендации Минздрава России по лечению бактериальных инфекций</li>
+      <li>Справочник лекарственных препаратов (инструкции по применению)</li>
+    </ul>
+    <p style="color:#4a5568">Контакт для обратной связи: taisialeskova795@gmail.com</p>
+  </section>
+
+</main>
+
+<footer>Учебный проект · «Антибиотики: знай, чтобы не навредить» · 2026</footer>
+
+<script>
+  // ---- Навигация между страницами ----
+  const pages = document.querySelectorAll('main section');
+  const navLinks = document.querySelectorAll('header a, a[data-page], button[data-page]');
+  function showPage(id){
+    pages.forEach(s => s.classList.toggle('active', s.id === 'page-'+id));
+    window.scrollTo(0,0);
+  }
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-page]');
+    if(t){ e.preventDefault(); showPage(t.dataset.page); }
+  });
+
+  // ---- Квиз: данные ----
+  const QUIZ = [
+    {q:'Антибиотики можно принимать для профилактики, чтобы не заболеть', kind:'myth',
+     expl:'Миф. Они не предотвращают инфекции, а лечат уже существующую бактериальную инфекцию.'},
+    {q:'Алкоголь снижает эффективность антибиотиков и повышает нагрузку на печень', kind:'fact',
+     expl:'Факт. Верно. На время лечения лучше отказаться от алкоголя.'},
+    {q:'Антибиотики назначает врач, а не пациент сам себе', kind:'fact',
+     expl:'Факт. Только врач определяет, нужен ли препарат, какой и в какой дозе.'},
+    {q:'Антибиотики помогают вылечить простуду', kind:'myth',
+     expl:'Миф. Простуду вызывают вирусы, на которые антибиотики не действуют.'},
+    {q:'Молоком можно запивать любые антибиотики', kind:'myth',
+     expl:'Миф. Молоко снижает всасывание некоторых препаратов (например, тетрациклинов).'},
+    {q:'Приём антибиотиков без назначения врача может привести к появлению супербактерий', kind:'fact',
+     expl:'Факт. Бесконтрольный приём — главная причина роста резистентности.'},
+    {q:'После курса антибиотиков может нарушиться работа кишечника', kind:'fact',
+     expl:'Факт. Антибиотики уничтожают часть полезной микрофлоры — возможен дисбактериоз.'},
+    {q:'Все антибиотики одинаковые, поэтому можно брать любой', kind:'myth',
+     expl:'Миф. Они делятся на группы и действуют на разные бактерии. Неправильный выбор не поможет, а навредит.'},
+    {q:'Если стало легче, курс антибиотиков можно прервать', kind:'myth',
+     expl:'Миф. Оставшиеся бактерии выживут и станут устойчивыми — болезнь может вернуться.'},
+    {q:'Антибиотики можно принимать вместе с витаминами без каких-либо ограничений', kind:'myth',
+     expl:'Миф (с оговоркой). Некоторые витамины и минералы (кальций, железо) могут снижать всасывание антибиотиков.'}
+  ];
+
+  // ---- Отрисовка квиза ----
+  const list = document.getElementById('quiz-list');
+  let answered = 0, correct = 0;
+  QUIZ.forEach((item, i) => {
+    const box = document.createElement('div');
+    box.className = 'quiz-item';
+    box.innerHTML = `<div class="q">${i+1}. ${item.q}</div>
+      <div class="ans">
+        <button data-i="${i}" data-k="fact">Правда</button>
+        <button data-i="${i}" data-k="myth">Миф</button>
+      </div>
+      <div class="expl" style="display:none"></div>`;
+    list.appendChild(box);
+  });
+
+  list.addEventListener('click', e => {
+    const btn = e.target.closest('button[data-i]');
+    if(!btn) return;
+    const i = +btn.dataset.i, pick = btn.dataset.k;
+    const item = QUIZ[i], box = btn.closest('.quiz-item');
+    if(box.dataset.done) return;                 // уже отвечали
+    box.dataset.done = '1';
+    answered++;
+    const isRight = pick === item.kind;
+    if(isRight) correct++;
+    btn.classList.add(isRight ? 'correct' : 'wrong');
+    // подсветка правильного ответа
+    box.querySelectorAll('button').forEach(b => {
+      if(b.dataset.k === item.kind) b.classList.add('correct');
+    });
+    const expl = box.querySelector('.expl');
+    expl.textContent = item.expl;
+    expl.style.display = 'block';
+    expl.classList.add(isRight ? 'ok' : 'myth');
+    if(answered === QUIZ.length){
+      document.getElementById('show-result').style.display = 'inline-block';
+    }
+  });
+
+  // ---- Результат ----
+  document.getElementById('show-result').addEventListener('click', () => {
+    const el = document.getElementById('score-num'), txt = document.getElementById('score-text');
+    el.textContent = correct;
+    let msg;
+    if(correct >= 9) msg = 'Отлично! Ты знаешь правила. Поделись ссылкой с друзьями.';
+    else if(correct >= 5) msg = 'Неплохо, но стоит перечитать раздел о мифах.';
+    else msg = 'Стоит вернуться к Справочнику — там всё коротко и понятно.';
+    txt.textContent = msg;
+    showPage('result');
+  });
+
+  // ---- Поделиться ----
+  document.getElementById('share-link').addEventListener('click', () => {
+    const url = location.href.split('#')[0] || 'https://example.com';
+    navigator.clipboard.writeText(url).then(() => {
+      document.getElementById('share-link').textContent = 'Ссылка скопирована ✓';
+    }).catch(() => {});
+  });
+</script>
+</body>
+</html>
